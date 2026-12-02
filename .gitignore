@@ -1,0 +1,13 @@
+# Netlify CLI
+.netlify/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
+_shot.html
