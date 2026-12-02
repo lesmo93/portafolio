@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christian Lesmo | Software Engineer Senior · Integraciones financieras</title>
+  <meta name="description" content="Christian Lesmo, Software Engineer Senior con más de 12 años de experiencia en el sector financiero: Java, Spring Boot, microservicios, integraciones con Tigo Money, SPI del BCP, AWS y seguridad OWASP.">
+  <meta name="author" content="Christian Lesmo">
+  <meta name="theme-color" content="#2d343c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Christian Lesmo | Software Engineer Senior">
+  <meta property="og:description" content="Integraciones financieras, microservicios Java/Spring Boot, cloud AWS y seguridad OWASP. Más de 12 años en el sector financiero.">
+  <meta property="og:locale" content="es_PY">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Aplica el tema guardado antes de pintar para evitar parpadeos
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sprite de iconos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+    <symbol id="i-phone-app" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#inicio" class="brand" aria-label="Christian Lesmo - inicio">
+        <span class="brand__mark">CL</span>
+        <span class="brand__name">Christian Lesmo</span>
+      </a>
+      <nav class="nav__links" id="navLinks" aria-label="Principal">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#stack">Stack</a>
+        <a href="#formacion">Formación</a>
+        <a href="#certificaciones">Certificaciones</a>
+        <a href="#contacto" class="nav__cta">Contacto</a>
+        <a href="https://wa.me/595986807099" target="_blank" rel="noopener" class="nav__wa-mobile">WhatsApp +595 986 807 099</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="wa-pill" href="https://wa.me/595986807099" target="_blank" rel="noopener" aria-label="WhatsApp +595 986 807 099">
+          <svg class="ic"><use href="#i-chat"/></svg>
+          <span class="wa-pill__num">+595 986 807 099</span>
+        </a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar entre tema claro y oscuro">
+          <svg class="ic ic--moon"><use href="#i-moon"/></svg>
+          <svg class="ic ic--sun"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+          <svg class="ic ic--open"><use href="#i-menu"/></svg>
+          <svg class="ic ic--close"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <canvas class="hero__canvas" id="net" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="dot"></span> Disponible para nuevos desafíos</p>
+          <h1>Hola, soy <span class="grad">Christian Lesmo</span></h1>
+          <p class="hero__role">
+            <span class="mono">&gt;</span>
+            <span id="typed" aria-live="off">Software Engineer Senior</span><span class="caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero__lead">
+            Más de <strong>12 años</strong> diseñando y construyendo software en el <strong>sector financiero</strong>:
+            integraciones con billeteras digitales y sistemas de pago, modernización de plataformas legacy
+            hacia <strong>Java, Spring Boot y AWS</strong>, y APIs seguras bajo <strong>OWASP</strong>.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#proyectos">Ver proyectos <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--outline btn--cv" href="assets/Christian_Lesmo_CV.pdf" download="Christian_Lesmo_CV.pdf">Descargar CV <svg class="ic"><use href="#i-download"/></svg></a>
+            <a class="btn btn--ghost" href="#contacto">Hablemos</a>
+          </div>
+          <ul class="hero__social" aria-label="Enlaces">
+            <li><a href="https://www.linkedin.com/in/christian-lesmo" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a></li>
+            <li><a href="mailto:christian.lesmo93@gmail.com" aria-label="Correo electrónico"><svg class="ic"><use href="#i-mail"/></svg></a></li>
+            <li><a href="https://wa.me/595986807099" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="avatar">
+            <div class="avatar__ring"></div>
+            <div class="avatar__img">
+              <img src="assets/avatar.jpg" alt="Foto de Christian Lesmo" width="360" height="360" onerror="this.remove()">
+              <span class="avatar__initials" aria-hidden="true">CL</span>
+            </div>
+            <span class="chip chip--float c1">Java · Spring Boot</span>
+            <span class="chip chip--float c2">Javascript</span>
+            <span class="chip chip--float c3">OWASP</span>
+            <span class="chip chip--float c4">Oracle</span>
+            <span class="chip chip--float c5">Amazon Web Services</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="stats" id="stats">
+          <div class="stat"><dt>Años de experiencia</dt><dd><span data-count="12">0</span>+</dd></div>
+          <div class="stat"><dt>Proyectos destacados</dt><dd><span data-count="8">0</span></dd></div>
+          <div class="stat"><dt>Certificaciones y cursos</dt><dd><span data-count="20">0</span>+</dd></div>
+          <div class="stat"><dt>Años como docente</dt><dd><span data-count="8">0</span>+</dd></div>
+        </dl>
+      </div>
+      <a href="#sobre-mi" class="scroll-hint" aria-label="Bajar"><span></span></a>
+    </section>
+
+    <!-- ============ SOBRE MI ============ -->
+    <section class="section" id="sobre-mi">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">01 · Sobre mí</p>
+          <h2>Ingeniería de software para donde el dinero se mueve</h2>
+        </header>
+
+        <div class="about">
+          <div class="about__text reveal">
+            <p>
+              Soy profesional informático con sólida trayectoria en <strong>análisis, diseño, arquitectura y desarrollo</strong>
+              de soluciones de software, y en proyectos de transformación tecnológica del sector financiero.
+            </p>
+            <p>
+              Actualmente me desempeño como <strong>Software Engineer Senior en ITTI</strong>, donde participo en la
+              modernización de sistemas legacy con Java y Spring Boot, la migración de plataformas
+              <strong>IBM AS/400</strong> hacia <strong>PostgreSQL y Oracle</strong>, y el desarrollo de APIs REST bajo
+              arquitecturas de microservicios.
+            </p>
+            <p>
+              Tengo experiencia en <strong>integración e interoperabilidad</strong> de servicios financieros,
+              conectividad entre plataformas bancarias y billeteras digitales como <strong>Tigo Money</strong>,
+              procesos de pagos y conciliación. Lo complemento con liderazgo técnico, metodologías ágiles,
+              CI/CD, AWS, Docker y Kubernetes, y con mi trabajo como <strong>docente universitario</strong> en UNIDA.
+            </p>
+            <div class="langs">
+              <h3>Idiomas</h3>
+              <ul>
+                <li><span>Español</span><em>Nativo</em></li>
+                <li><span>Guaraní</span><em>Nativo</em></li>
+                <li><span>Inglés</span><em>Técnico</em></li>
+                <li><span>Portugués</span><em>Básico</em></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="about__cards">
+            <article class="mini reveal">
+              <svg class="ic"><use href="#i-swap"/></svg>
+              <h3>Integración e interoperabilidad</h3>
+              <p>Conectividad entre core bancario, billeteras digitales y sistemas de pago, con conciliación financiera.</p>
+            </article>
+            <article class="mini reveal">
+              <svg class="ic"><use href="#i-code"/></svg>
+              <h3>Modernización legacy</h3>
+              <p>De GeneXus y AS/400 a Java, Spring Boot, PostgreSQL y Oracle.</p>
+            </article>
+            <article class="mini reveal">
+              <svg class="ic"><use href="#i-cloud"/></svg>
+              <h3>Cloud y DevOps</h3>
+              <p>AWS, Docker, Kubernetes y pipelines CI/CD con GitHub Actions.</p>
+            </article>
+            <article class="mini reveal">
+              <svg class="ic"><use href="#i-shield"/></svg>
+              <h3>Seguridad primero</h3>
+              <p>APIs y aplicaciones diseñadas aplicando OWASP Top 10.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROYECTOS ============ -->
+    <section class="section section--alt" id="proyectos">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">02 · Proyectos destacados</p>
+          <h2>Lo que he construido</h2>
+          <p class="section__sub">Proyectos en banca, pagos e interoperabilidad. Abre cualquier tarjeta para ver el detalle y el flujo de la solución.</p>
+        </header>
+
+        <div class="filters reveal" id="projectFilters" role="group" aria-label="Filtrar proyectos">
+          <button class="filter is-active" data-filter="all" type="button">Todos</button>
+          <button class="filter" data-filter="pagos" type="button">Pagos</button>
+          <button class="filter" data-filter="banca" type="button">Banca</button>
+          <button class="filter" data-filter="mobile" type="button">Mobile</button>
+          <button class="filter" data-filter="cloud" type="button">Cloud</button>
+          <button class="filter" data-filter="seguridad" type="button">Seguridad</button>
+        </div>
+
+        <div class="projects" id="projects"></div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCIA ============ -->
+    <section class="section" id="experiencia">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">03 · Experiencia laboral</p>
+          <h2>Trayectoria profesional</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="tl reveal">
+            <div class="tl__date"><span>2023</span><span class="tl__sep"></span><span>Actualidad</span></div>
+            <div class="tl__card">
+              <div class="tl__top">
+                <div>
+                  <h3>Software Engineer Senior</h3>
+                  <p class="tl__org">ITTI S.A.E.C.A.</p>
+                </div>
+                <span class="badge badge--live">Actual</span>
+              </div>
+              <ul>
+                <li>Liderazgo técnico y acompañamiento del equipo en iniciativas de desarrollo y modernización de sistemas.</li>
+                <li>Análisis, diseño y migración de aplicaciones legacy desarrolladas en GeneXus hacia soluciones basadas en Java y Spring Boot.</li>
+                <li>Migración y modernización de estructuras y procesos de datos desde IBM AS/400 hacia PostgreSQL y Oracle.</li>
+                <li>Desarrollo e integración de servicios de interoperabilidad entre el Core bancario Ueno y la billetera Tigo Money, y soluciones como Tigo Desborde.</li>
+                <li>Procesos y reportes de conciliación de saldos, movimientos y cuentas de billeteras Tigo Money.</li>
+                <li>Diseño, desarrollo e integración de APIs REST y microservicios para procesos y servicios financieros.</li>
+                <li>Pipelines CI/CD con GitHub Actions y despliegues en AWS mediante Docker y Kubernetes.</li>
+                <li>Proyectos de pagos jubilatorios del IPS, procesamiento de extractos bancarios MT940, servicios de consulta de movimientos y servicios vinculados a Tigo Cash.</li>
+              </ul>
+              <div class="tags"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>Oracle</span><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span></div>
+            </div>
+          </li>
+
+          <li class="tl reveal">
+            <div class="tl__date"><span>2015</span><span class="tl__sep"></span><span>2023</span></div>
+            <div class="tl__card">
+              <div class="tl__top">
+                <div>
+                  <h3>Analista Programador Senior</h3>
+                  <p class="tl__org">Visión Banco S.A.E.C.A.</p>
+                </div>
+              </div>
+              <ul>
+                <li>Análisis, desarrollo y mantenimiento de soluciones bancarias con Java y Spring Boot, además de GeneXus y JavaScript.</li>
+                <li>Desarrollo e integración de transferencias bancarias mediante el sistema SPI.</li>
+                <li>Desarrollo y mantenimiento de la aplicación Visión Mobile, incluyendo transferencias y descarga de extractos.</li>
+                <li>Observabilidad y análisis de logs con Kibana y Elasticsearch.</li>
+                <li>Análisis de requerimientos, documentación técnica, diseño de soluciones e implementación de bases de datos SQL y NoSQL.</li>
+              </ul>
+              <div class="tags"><span>Java</span><span>Spring Boot</span><span>GeneXus</span><span>JavaScript</span><span>Kibana</span><span>Elasticsearch</span></div>
+            </div>
+          </li>
+
+          <li class="tl reveal">
+            <div class="tl__date"><span>2018</span><span class="tl__sep"></span><span>Actualidad</span></div>
+            <div class="tl__card">
+              <div class="tl__top">
+                <div>
+                  <h3>Docente Universitario</h3>
+                  <p class="tl__org">Universidad UNIDA</p>
+                </div>
+                <span class="badge badge--live">Actual</span>
+              </div>
+              <ul>
+                <li>Docente de las carreras de Ingeniería Informática e Ingeniería en Sistemas.</li>
+                <li>Materias: Lógica de Programación, Programación Orientada a Objetos, Bases de Datos I y II, Proyecto de Base de Datos y asignaturas electivas.</li>
+                <li>Miembro del Comité de Docentes Investigadores de la Facultad de Ingeniería (2021).</li>
+                <li>Docente de Tutoría de Tesis (2022 – Actualidad).</li>
+              </ul>
+              <div class="tags"><span>Flutter</span><span>Java</span><span>SQL Server</span></div>
+            </div>
+          </li>
+
+          <li class="tl reveal">
+            <div class="tl__date"><span>2013</span><span class="tl__sep"></span><span>2015</span></div>
+            <div class="tl__card">
+              <div class="tl__top">
+                <div>
+                  <h3>Analista de Base de Datos</h3>
+                  <p class="tl__org">Universidad UNIDA</p>
+                </div>
+              </div>
+              <ul>
+                <li>Elaboración de consultas SQL y reportes académicos.</li>
+                <li>Administración operativa del sistema institucional y soporte técnico.</li>
+              </ul>
+              <div class="tags"><span>SQL Server</span><span>Microsoft Excel</span></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section class="section section--alt" id="stack">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">04 · Tecnologías</p>
+          <h2>Stack y habilidades</h2>
+          <p class="section__sub">Las tecnologías que uso con más frecuencia. Usa "Ver más" para ver el resto.</p>
+        </header>
+
+        <div class="tabs reveal" id="stackTabs" role="tablist" aria-label="Categorías de tecnologías"></div>
+        <div class="stack" id="stackGrid" role="tabpanel"></div>
+        <div class="center">
+          <button class="btn btn--ghost" id="stackMore" type="button" aria-expanded="false">Ver más</button>
+        </div>
+
+        <div class="soft reveal">
+          <h3>Habilidades profesionales</h3>
+          <ul>
+            <li>Liderazgo técnico</li>
+            <li>Comunicación con áreas técnicas y funcionales</li>
+            <li>Flexibilidad / adaptabilidad</li>
+            <li>Habilidades comunicativas</li>
+            <li>Capacidad de resolver problemas</li>
+            <li>Creatividad e innovación</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORMACION ============ -->
+    <section class="section" id="formacion">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">05 · Formación académica</p>
+          <h2>Estudios</h2>
+        </header>
+        <div class="edu">
+          <article class="edu__card reveal">
+            <svg class="ic"><use href="#i-book"/></svg>
+            <span class="edu__year">2019 – 2021</span>
+            <h3>Especialista en Didáctica Universitaria</h3>
+            <p>UNIDA · Universidad de la Integración de las Américas</p>
+          </article>
+          <article class="edu__card reveal">
+            <svg class="ic"><use href="#i-award"/></svg>
+            <span class="edu__year">2011 – 2017</span>
+            <h3>Ingeniero en Informática</h3>
+            <p>UNIDA · Universidad de la Integración de las Américas</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICACIONES ============ -->
+    <section class="section section--alt" id="certificaciones">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">06 · Aprendizaje continuo</p>
+          <h2>Cursos y certificaciones recientes</h2>
+          <p class="section__sub">Formación constante en cloud, seguridad, mobile, calidad y gestión.</p>
+        </header>
+
+        <div class="filters reveal" id="certFilters" role="group" aria-label="Filtrar certificaciones"></div>
+        <div class="certs" id="certs"></div>
+        <div class="center reveal">
+          <button class="btn btn--ghost" id="certMore" type="button">Ver todas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section" id="contacto">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">07 · Contacto</p>
+          <h2>¿Trabajamos juntos?</h2>
+          <p class="section__sub">Cuéntame sobre tu proyecto, integración o desafío de modernización. Respondo lo antes posible.</p>
+        </header>
+
+        <div class="contact">
+          <div class="contact__info reveal">
+            <a class="contact__item" href="mailto:christian.lesmo93@gmail.com">
+              <svg class="ic"><use href="#i-mail"/></svg>
+              <span><small>Correo</small>christian.lesmo93@gmail.com</span>
+            </a>
+            <a class="contact__item" href="https://wa.me/595986807099" target="_blank" rel="noopener">
+              <svg class="ic"><use href="#i-chat"/></svg>
+              <span><small>WhatsApp</small>+595 986 807 099</span>
+            </a>
+            <a class="contact__item" href="https://www.linkedin.com/in/christian-lesmo" target="_blank" rel="noopener">
+              <svg class="ic"><use href="#i-linkedin"/></svg>
+              <span><small>LinkedIn</small>/in/christian-lesmo</span>
+            </a>
+            <div class="contact__item">
+              <svg class="ic"><use href="#i-pin"/></svg>
+              <span><small>Ubicación</small>Villa Elisa, Paraguay</span>
+            </div>
+            <p class="interests"><strong>Intereses:</strong> Running · Tecnología · E-learning</p>
+          </div>
+
+          <form class="form reveal" id="contactForm" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <input type="hidden" name="form-name" value="contacto">
+            <p class="hp"><label>No completar: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+            <div class="field">
+              <label for="f-name">Nombre</label>
+              <input id="f-name" name="nombre" type="text" autocomplete="name" required>
+              <span class="field__err">Ingresa tu nombre.</span>
+            </div>
+            <div class="field">
+              <label for="f-email">Correo</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+              <span class="field__err">Ingresa un correo válido.</span>
+            </div>
+            <div class="field">
+              <label for="f-msg">Mensaje</label>
+              <textarea id="f-msg" name="mensaje" rows="5" required></textarea>
+              <span class="field__err">Escribe tu mensaje.</span>
+            </div>
+            <button class="btn btn--primary" type="submit" id="formBtn">Enviar mensaje <svg class="ic"><use href="#i-send"/></svg></button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Christian Lesmo · Hecho con HTML, CSS y JavaScript.</p>
+      <a href="#inicio" class="footer__top">Volver arriba <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Volver arriba"><svg class="ic"><use href="#i-arrow"/></svg></button>
+
+  <!-- Modal de proyecto -->
+  <dialog class="modal" id="modal" aria-labelledby="mTitle">
+    <div class="modal__body" id="modalBody"></div>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
